@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>NicoStore | Tecnología de élite</title>
+    <!-- Font Awesome 6 (iconos profesionales) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter moderna y legible -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fafbfc;
+            color: #1e2a3e;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* contenedor principal */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== HEADER & NAVEGACIÓN ========== */
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #0f2b3d, #1b4f6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            font-size: 1rem;
+            font-weight: 500;
+            background: none;
+            color: #2c7da0;
+            letter-spacing: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2c3e4e;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #1f7b9e;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #1e2a3e;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: #e26d5c;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 2px 6px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(120deg, #eef5f9 0%, #d9e7f0 100%);
+            padding: 4rem 0;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 3rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0a2b38;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin: 1rem 0 1.8rem;
+            color: #2c4b5e;
+        }
+
+        .btn-primary {
+            background: #1e5f7a;
+            border: none;
+            color: white;
+            padding: 12px 32px;
+            font-weight: 600;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary:hover {
+            background: #134b61;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image i {
+            font-size: 12rem;
+            color: #2c7da0;
+            filter: drop-shadow(8px 12px 18px rgba(0,0,0,0.1));
+        }
+
+        /* filtros y sección productos */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            border-left: 5px solid #1e5f7a;
+            padding-left: 20px;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: #ecf3f7;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1f4e66;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #1e5f7a;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* grid productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02), 0 6px 6px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f5;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+            border-color: #cbdde6;
+        }
+
+        .product-img {
+            background: #f4f9fe;
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 4rem;
+            color: #256f8f;
+        }
+
+        .product-info {
+            padding: 1.2rem 1.2rem 1.5rem;
+        }
+
+        .product-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #5f8aa0;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: #1d5f7a;
+            margin: 0.5rem 0;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: #eef2f7;
+            border: none;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #1f4e66;
+        }
+
+        .add-to-cart:hover {
+            background: #1e5f7a;
+            color: white;
+        }
+
+        /* carrito lateral */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(3px);
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.25s;
+            z-index: 1000;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            transition: 0.3s ease-in-out;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+
+        .cart-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin: 1rem 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0;
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 0.8rem;
+        }
+
+        .cart-item-info h4 {
+            font-size: 1rem;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: #1e5f7a;
+        }
+
+        .cart-item-actions button {
+            background: #f1f5f9;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            border-top: 2px dashed #cbd5e1;
+            padding-top: 1rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .checkout-btn {
+            background: #1e5f7a;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 60px;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* footer */
+        footer {
+            background: #0a2b33;
+            color: #cbdbe2;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        /* toasts pequeños */
+        .toast-msg {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c3e2f;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            background: #1e5f7a;
+        }
+
+        @media (max-width: 700px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            .hero-image i {
+                font-size: 6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="container nav-container">
+        <div class="logo">
+            <h1>NicoStore <span>⚡ tech</span></h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#">Ofertas</a></li>
+            <li><a href="#">Contacto</a></li>
+            <li class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<section class="hero">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <h2>Potencia tu día <br> con tecnología de élite</h2>
+            <p>Teléfonos y laptops de última generación. Envíos rápidos y garantía NicoStore.</p>
+            <button class="btn-primary" id="exploreBtn">Explorar productos <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-laptop-code"></i>
+            <i class="fas fa-mobile-alt" style="margin-left: -20px; font-size: 8rem;"></i>
+        </div>
+    </div>
+</section>
+
+<div class="container" id="productos">
+    <div class="section-title">🔥 Lo más vendido</div>
+    <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="phone">📱 Teléfonos</button>
+        <button class="filter-btn" data-filter="laptop">💻 Laptops</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2025 NicoStore — Tecnología con estilo | ⚡ Envíos a toda la República</p>
+        <p style="margin-top: 10px;"><i class="fab fa-instagram"></i> <i class="fab fa-twitter"></i> <i class="fab fa-facebook"></i>    Tienda 100% interactiva</p>
+    </div>
+</footer>
+
+<!-- Carrito lateral -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3><i class="fas fa-shopping-cart"></i> Mi carrito</h3>
+        <button class="close-cart" id="closeCartBtn">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer">
+        <p style="text-align:center; color:gray;">Tu carrito está vacío</p>
+    </div>
+    <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotalAmount">$0</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">Finalizar compra <i class="fas fa-credit-card"></i></button>
+</div>
+
+<div id="toastMsg" class="toast-msg">✅ Producto agregado</div>
+
+<script>
+    // ---------- DATOS DE PRODUCTOS (teléfonos y laptops) ----------
+    const productos = [
+        { id: 1, nombre: "iPhone 15 Pro", categoria: "phone", precio: 1199, icono: "fab fa-apple", descrip: "A17 Pro, 256GB" },
+        { id: 2, nombre: "Samsung Galaxy S24 Ultra", categoria: "phone", precio: 1099, icono: "fab fa-android", descrip: "AI, 12GB RAM" },
+        { id: 3, nombre: "Google Pixel 8 Pro", categoria: "phone", precio: 999, icono: "fab fa-google", descrip: "Cámara computacional" },
+        { id: 4, nombre: "MacBook Pro M3", categoria: "laptop", precio: 1999, icono: "fab fa-apple", descrip: "16GB, 512GB SSD" },
+        { id: 5, nombre: "Dell XPS 15", categoria: "laptop", precio: 1799, icono: "fas fa-laptop", descrip: "Intel i9, OLED" },
+        { id: 6, nombre: "ASUS ROG Zephyrus", categoria: "laptop", precio: 1699, icono: "fas fa-laptop-code", descrip: "RTX 4060, 240Hz" },
+        { id: 7, nombre: "Xiaomi 13T Pro", categoria: "phone", precio: 699, icono: "fas fa-mobile-alt", descrip: "Leica, 144Hz" },
+        { id: 8, nombre: "HP Spectre x360", categoria: "laptop", precio: 1399, icono: "fas fa-laptop", descrip: "2 en 1, táctil" }
+    ];
+
+    // Carrito state
+    let cart = []; // { id, nombre, precio, cantidad }
+
+    // DOM elements
+    const productsGrid = document.getElementById("productsGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cartIcon = document.getElementById("cartIcon");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartSidebar = document.getElementById("cartSidebar");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartCountSpan = document.getElementById("cartCount");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartTotalAmountSpan = document.getElementById("cartTotalAmount");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const toastMsg = document.getElementById("toastMsg");
+    const exploreBtn = document.getElementById("exploreBtn");
+
+    let currentFilter = "all";
+
+    // Helper: mostrar toast por 1.8s
+    function showToast(message = "✅ Producto agregado") {
+        toastMsg.textContent = message;
+        toastMsg.style.opacity = "1";
+        setTimeout(() => {
+            toastMsg.style.opacity = "0";
+        }, 1800);
+    }
+
+    // Guardar carrito en localStorage
+    function saveCart() {
+        localStorage.setItem("nicostore_cart", JSON.stringify(cart));
+        updateCartUI();
+    }
+
+    // Cargar carrito
+    function loadCart() {
+        const saved = localStorage.getItem("nicostore_cart");
+        if (saved) {
+            cart = JSON.parse(saved);
+        } else {
+            cart = [];
+        }
+        updateCartUI();
+    }
+
+    // Actualizar todo el UI del carrito (contador, listado, total)
+    function updateCartUI() {
+        const totalItems = cart.reduce((acc, item) => acc + item.cantidad, 0);
+        cartCountSpan.innerText = totalItems;
+
+        // Render items del carrito lateral
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = `<p style="text-align:center; color:gray;">🛒 Tu carrito está vacío</p>`;
+            cartTotalAmountSpan.innerText = `$0`;
+            return;
+        }
+
+        let html = "";
+        let total = 0;
+        cart.forEach(item => {
+            const subtotal = item.precio * item.cantidad;
+            total += subtotal;
+            html += `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.nombre}</h4>
+                        <small>$${item.precio} c/u</small>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button class="decr-item" data-id="${item.id}">-</button>
+                        <span style="margin:0 8px;">${item.cantidad}</span>
+                        <button class="incr-item" data-id="${item.id}">+</button>
+                        <button class="remove-item" data-id="${item.id}" style="background:transparent; margin-left:8px;"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                    <div class="cart-item-price">$${subtotal}</div>
+                </div>
+            `;
+        });
+        cartItemsContainer.innerHTML = html;
+        cartTotalAmountSpan.innerText = `$${total}`;
+
+        // Agregar eventos a botones del carrito dinámicos
+        document.querySelectorAll(".decr-item").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const id = parseInt(btn.dataset.id);
+                updateQuantity(id, -1);
+            });
+        });
+        document.querySelectorAll(".incr-item").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const id = parseInt(btn.dataset.id);
+                updateQuantity(id, 1);
+            });
+        });
+        document.querySelectorAll(".remove-item").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const id = parseInt(btn.dataset.id);
+                removeItemComplete(id);
+            });
+        });
+    }
+
+    function updateQuantity(productId, delta) {
+        const index = cart.findIndex(item => item.id === productId);
+        if (index !== -1) {
+            const newCant = cart[index].cantidad + delta;
+            if (newCant <= 0) {
+                cart.splice(index, 1);
+                showToast("🗑 Producto eliminado");
+            } else {
+                cart[index].cantidad = newCant;
+                showToast(delta > 0 ? "➕ Cantidad aumentada" : "➖ Cantidad reducida");
+            }
+            saveCart();
+        }
+    }
+
+    function removeItemComplete(productId) {
+        cart = cart.filter(item => item.id !== productId);
+        saveCart();
+        showToast("❌ Producto removido");
+    }
+
+    function addToCart(product) {
+        const existing = cart.find(item => item.id === product.id);
+        if (existing) {
+            existing.cantidad += 1;
+            showToast(`📦 ${product.nombre} +1 (ahora ${existing.cantidad})`);
+        } else {
+            cart.push({
+                id: product.id,
+                nombre: product.nombre,
+                precio: product.precio,
+                cantidad: 1
+            });
+            showToast(`✨ ${product.nombre} agregado al carrito`);
+        }
+        saveCart();
+    }
+
+    // Render productos según filtro
+    function renderProducts() {
+        let filtered = productos;
+        if (currentFilter !== "all") {
+            filtered = productos.filter(p => p.categoria === currentFilter);
+        }
+        if (productsGrid) {
+            productsGrid.innerHTML = filtered.map(product => {
+                let iconHtml = `<i class="${product.icono}"></i>`;
+                if (product.icono === "fas fa-mobile-alt") iconHtml = `<i class="fas fa-mobile-alt"></i>`;
+                if (product.icono === "fab fa-apple") iconHtml = `<i class="fab fa-apple"></i>`;
+                if (product.icono === "fab fa-android") iconHtml = `<i class="fab fa-android"></i>`;
+                if (product.icono === "fab fa-google") iconHtml = `<i class="fab fa-google"></i>`;
+                if (product.icono === "fas fa-laptop") iconHtml = `<i class="fas fa-laptop"></i>`;
+                if (product.icono === "fas fa-laptop-code") iconHtml = `<i class="fas fa-laptop-code"></i>`;
+                
+                return `
+                    <div class="product-card" data-id="${product.id}">
+                        <div class="product-img">
+                            ${iconHtml}
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">${product.categoria === "phone" ? "📱 Smartphone" : "💻 Laptop"}</div>
+                            <div class="product-title">${product.nombre}</div>
+                            <div class="product-price">$${product.precio}</div>
+                            <div style="font-size:0.85rem; color:#5a6e7c;">${product.descrip}</div>
+                            <button class="add-to-cart" data-id="${product.id}"><i class="fas fa-cart-plus"></i> Añadir</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // eventos a botones añadir de productos
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.dataset.id);
+                    const product = productos.find(p => p.id === id);
+                    if (product) addToCart(product);
+                });
+            });
+            // efecto click en tarjeta (opcional)
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (!e.target.classList.contains('add-to-cart') && !e.target.closest('.add-to-cart')) {
+                        // solo efecto extra, podriamos mostrar detalle
+                        showToast("✨ Haz clic en 'Añadir' para llevar");
+                    }
+                });
+            });
+        }
+    }
+
+    // Eventos filtros
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            renderProducts();
+        });
+    });
+
+    // Mostrar/cerrar carrito
+    function openCart() {
+        cartOverlay.classList.add('active');
+        cartSidebar.classList.add('active');
+    }
+    function closeCart() {
+        cartOverlay.classList.remove('active');
+        cartSidebar.classList.remove('active');
+    }
+
+    cartIcon.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    // checkout
+    checkoutBtn.addEventListener('click', () => {
+        if (cart.length === 0) {
+            showToast("🛒 Tu carrito está vacío, agrega productos primero");
+        } else {
+            alert("🎉 ¡Gracias por tu compra en NicoStore! Pronto recibirás tu pedido. (Demo interactiva)");
+            cart = [];
+            saveCart();
+            closeCart();
+            showToast("🧾 Compra finalizada con éxito");
+        }
+    });
+
+    // explorar productos: scroll y resaltado de filtro por si acaso
+    exploreBtn.addEventListener('click', () => {
+        const section = document.getElementById("productos");
+        if (section) {
+            section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    });
+
+    // Inicializar
+    loadCart();
+    renderProducts();
+</script>
+</body>
+</html>
